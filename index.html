@@ -33,7 +33,13 @@ text-align:center;
 font-size:42px;
 line-height:1.1;
 margin-bottom:25px;
-background:linear-gradient(45deg,#8f1158,#ff5cab,#cf2f7a,#ffb3d9);
+background:linear-gradient(
+45deg,
+#8f1158,
+#ff5cab,
+#cf2f7a,
+#ffb3d9
+);
 -webkit-background-clip:text;
 -webkit-text-fill-color:transparent;
 }
@@ -79,12 +85,18 @@ margin-top:25px;
 margin-bottom:8px;
 }
 
-input{
+input, textarea{
 width:100%;
 padding:12px;
 border:1px solid #ccc;
 border-radius:10px;
 box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+textarea{
+min-height:90px;
+resize:vertical;
 }
 
 button{
@@ -126,14 +138,23 @@ TOTAL: <span id="total">0.00</span> RON
 </div>
 
 <label>Nume complet</label>
-
 <input
 type="text"
 id="name"
-placeholder="Ex: Andreea Popescu"
-required>
+placeholder="Ex: Andreea Popescu">
 
-<button onclick="sendOrder()">
+<label>Telefon</label>
+<input
+type="tel"
+id="phone"
+placeholder="Număr de telefon">
+
+<label>Observații</label>
+<textarea
+id="notes"
+placeholder="Observații suplimentare..."></textarea>
+
+<button type="button" onclick="sendOrder()">
 Trimite Comanda pe WhatsApp
 </button>
 
@@ -151,8 +172,8 @@ const products = [
 ["Lipie festivă 450g",12],
 ["Lipie festivă 600g",15],
 ["Chec 370g",10],
-["Cozonac cu nucă stafide și cacao",15],
-["Cozonac cu nucă stafide cacao și rahat",17]
+["Cozonac cu nucă, stafide și cacao",15],
+["Cozonac cu nucă, stafide, cacao și rahat",17]
 
 ];
 
@@ -212,9 +233,16 @@ total.toFixed(2);
 function sendOrder(){
 
 const name=document.getElementById("name").value.trim();
+const phone=document.getElementById("phone").value.trim();
+const notes=document.getElementById("notes").value.trim();
 
 if(!name){
 document.getElementById("name").focus();
+return;
+}
+
+if(!phone){
+document.getElementById("phone").focus();
 return;
 }
 
@@ -233,8 +261,7 @@ const value=q*p[1];
 
 total+=value;
 
-order+=
-`${p[0]} x ${q} = ${value.toFixed(2)} RON\n`;
+order+=`${p[0]} x ${q} = ${value.toFixed(2)} RON\n`;
 
 }
 
@@ -247,17 +274,22 @@ behavior:"smooth"
 return;
 }
 
-let text="COMANDA NOUA - SUGA&HOPE SRL\n\n";
+let text="COMANDĂ NOUĂ - SUGA&HOPE SRL\n\n";
 
-text+="Nume client: "+name+"\n\n";
+text+="Nume complet: "+name+"\n";
+text+="Telefon: "+phone+"\n\n";
 
 text+="PRODUSE COMANDATE:\n";
 text+=order;
 
 text+="\nTOTAL: "+total.toFixed(2)+" RON";
 
+if(notes){
+text+="\n\nObservații:\n"+notes;
+}
+
 const whatsapp=
-"https://wa.me/4073204032?text="+encodeURIComponent(text);
+"https://wa.me/40732014032?text="+encodeURIComponent(text);
 
 window.open(whatsapp,"_blank");
 
