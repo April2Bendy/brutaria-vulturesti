@@ -59,4 +59,160 @@ margin-top:5px;
 margin-bottom:15px;
 box-sizing:border-box;
 border:1px solid #ccc;
-border-radius:8
+border-radius:8px;
+}
+
+button{
+width:100%;
+background:#25D366;
+color:white;
+font-size:18px;
+padding:15px;
+border:none;
+border-radius:10px;
+cursor:pointer;
+}
+
+button:hover{
+background:#1ea952;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<h1>🥖 Brutăria Vulturești</h1>
+
+<p>Selectați produsele și cantitățile dorite.</p>
+
+<div id="products"></div>
+
+<div class="total">
+Total: <span id="total">0.00</span> RON
+</div>
+
+<h2>Date client</h2>
+
+<label>Nume</label>
+<input type="text" id="name">
+
+<label>Telefon</label>
+<input type="text" id="phone">
+
+<label>Observații</label>
+<textarea id="notes"></textarea>
+
+<button onclick="sendOrder()">
+Trimite Comanda pe WhatsApp
+</button>
+
+</div>
+
+<script>
+
+const products = [
+
+["Pâine cu mălai 350g",4],
+["Pâine cu maia 300g",2.5],
+["Pâine cu maia 600g",7],
+["Pâine țărănească pe vatră 600g",6.5],
+["Lipie festivă 350g",10],
+["Lipie festivă 450g",12],
+["Lipie festivă 600g",15],
+["Chec 370g",10],
+["Cozonac cu nucă, stafide și cacao",15],
+["Cozonac cu nucă, stafide, cacao și rahat",17]
+
+];
+
+const container=document.getElementById('products');
+
+products.forEach((p,i)=>{
+
+container.innerHTML += `
+<div class="product">
+<div>
+<div class="product-name">${p[0]}</div>
+<div>${p[1].toFixed(2)} RON</div>
+</div>
+
+<input
+type="number"
+min="0"
+value="0"
+id="q${i}"
+class="qty"
+oninput="calculate()">
+</div>
+`;
+
+});
+
+function calculate(){
+
+let total=0;
+
+products.forEach((p,i)=>{
+
+const qty=parseInt(document.getElementById('q'+i).value)||0;
+
+total += qty*p[1];
+
+});
+
+document.getElementById('total').innerText =
+total.toFixed(2);
+
+}
+
+function sendOrder(){
+
+let name=document.getElementById('name').value;
+let phone=document.getElementById('phone').value;
+let notes=document.getElementById('notes').value;
+
+let total=0;
+
+let text="🥖 COMANDĂ NOUĂ - Brutăria Vulturești\n\n";
+
+text+="Nume: "+name+"\n";
+text+="Telefon: "+phone+"\n\n";
+
+text+="Produse:\n";
+
+products.forEach((p,i)=>{
+
+const qty=parseInt(document.getElementById('q'+i).value)||0;
+
+if(qty>0){
+
+const value=qty*p[1];
+
+total+=value;
+
+text += `${p[0]} x${qty} = ${value.toFixed(2)} RON\n`;
+
+}
+
+});
+
+text += "\nTOTAL: "+total.toFixed(2)+" RON";
+
+if(notes){
+
+text += "\n\nObservații:\n"+notes;
+
+}
+
+const whatsapp =
+"https://wa.me/4073204032?text="+encodeURIComponent(text);
+
+window.open(whatsapp,"_blank");
+
+}
+
+</script>
+
+</body>
+</html>
