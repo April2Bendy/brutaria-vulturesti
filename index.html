@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ro">
 <head>
@@ -32,15 +33,7 @@ text-align:center;
 font-size:42px;
 line-height:1.1;
 margin-bottom:25px;
-
-background:linear-gradient(
-45deg,
-#8f1158,
-#ff5cab,
-#cf2f7a,
-#ffb3d9
-);
-
+background:linear-gradient(45deg,#8f1158,#ff5cab,#cf2f7a,#ffb3d9);
 -webkit-background-clip:text;
 -webkit-text-fill-color:transparent;
 }
@@ -137,10 +130,11 @@ TOTAL: <span id="total">0.00</span> RON
 <input
 type="text"
 id="name"
-placeholder="Ex: Andreea Popescu">
+placeholder="Ex: Andreea Popescu"
+required>
 
 <button onclick="sendOrder()">
-Trimite Comanda
+Trimite Comanda pe WhatsApp
 </button>
 
 </div>
@@ -217,18 +211,14 @@ total.toFixed(2);
 
 function sendOrder(){
 
-const name=document.getElementById("name").value;
+const name=document.getElementById("name").value.trim();
 
 if(!name){
-
-alert("Introduceți numele.");
-
+document.getElementById("name").focus();
 return;
-
 }
 
 let total=0;
-
 let order="";
 
 products.forEach((p,i)=>{
@@ -251,15 +241,25 @@ order+=
 });
 
 if(order===""){
-
-alert("Selectați cel puțin un produs.");
-
+document.getElementById("products").scrollIntoView({
+behavior:"smooth"
+});
 return;
-
 }
 
-const whatsapp =
+let text="COMANDA NOUA - SUGA&HOPE SRL\n\n";
+
+text+="Nume client: "+name+"\n\n";
+
+text+="PRODUSE COMANDATE:\n";
+text+=order;
+
+text+="\nTOTAL: "+total.toFixed(2)+" RON";
+
+const whatsapp=
 "https://wa.me/4073204032?text="+encodeURIComponent(text);
+
+window.open(whatsapp,"_blank");
 
 }
 
